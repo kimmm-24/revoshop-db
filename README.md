@@ -14,7 +14,7 @@ Database PostgreSQL untuk RevoShop
 
 ## ERD
 
-![ERD](docs/ERD REVOSHOP.png)
+![ERD](docs/erd.png)
 
 ## Isi folder
 
