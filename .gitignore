@@ -1,0 +1,22 @@
+# Environment / secrets (never commit passwords)
+.env
+.env.*
+*.pgpass
+
+# Database dumps and backups
+*.dump
+*.backup
+*.bak
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE folders
+.vscode/
+.idea/
+*.swp
