@@ -1,5 +1,12 @@
 from app import db
 
+# Association table for the many-to-many relationship between orders and products
+order_items = db.Table(
+    "order_items",
+    db.Column("order_id", db.Integer, db.ForeignKey("orders.id"), primary_key=True),
+    db.Column("product_id", db.Integer, db.ForeignKey("products.id"), primary_key=True),
+)
+
 
 class User(db.Model):
     __tablename__ = "users"
@@ -42,6 +49,7 @@ class Product(db.Model):
     category_id = db.Column(db.Integer, db.ForeignKey("categories.id"), nullable=False)
 
     category = db.relationship("Category", back_populates="products")
+    orders = db.relationship("Order", secondary=order_items, back_populates="products")
 
 
 class Order(db.Model):
@@ -53,3 +61,4 @@ class Order(db.Model):
     status = db.Column(db.String(20), nullable=False, default="pending")
 
     user = db.relationship("User", back_populates="orders")
+    products = db.relationship("Product", secondary=order_items, back_populates="orders")
