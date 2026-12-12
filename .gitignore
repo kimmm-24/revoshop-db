@@ -1,7 +1,12 @@
 # Environment / secrets (never commit passwords)
 .env
-.env.*
 *.pgpass
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
 
 # Database dumps and backups
 *.dump
